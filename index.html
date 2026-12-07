@@ -6,18 +6,21 @@
 <title>Historia del Jazz 1900-2026</title>
 
 <style>
-body{font-family:Arial,sans-serif;background:#121212;color:white;margin:0}
+body{font-family:Arial,sans-serif;background:#121212;color:white;margin:0;line-height:1.5}
 header{background:#1DB954;padding:20px;text-align:center}
 .container{max-width:1000px;margin:auto;padding:20px}
 .card{background:#1f1f1f;padding:20px;border-radius:12px;margin-bottom:20px}
-button{background:#1DB954;color:white;border:none;padding:12px 20px;border-radius:8px;cursor:pointer;margin:5px;font-weight:bold}
+button{background:#1DB954;color:white;border:none;padding:12px 20px;border-radius:8px;cursor:pointer;margin:5px;font-weight:bold;font-size:15px}
 button:hover{opacity:.9}
-.option{background:#2b2b2b;padding:12px;margin:10px 0;border-radius:8px;cursor:pointer}
+.option{background:#2b2b2b;padding:12px;margin:10px 0;border-radius:8px;cursor:pointer;transition:background .2s}
 .option:hover{background:#3a3a3a}
 .progress{width:100%;height:20px;background:#333;border-radius:10px;overflow:hidden;margin-bottom:15px}
 .progress-bar{height:100%;background:#1DB954;width:0%;transition:width .3s}
 .correct{background:#2e7d32 !important}
 .wrong{background:#c62828 !important}
+.era{border-left:4px solid #1DB954;padding-left:14px;margin-bottom:18px}
+.era h3{margin:0 0 4px 0;color:#1DB954}
+.era p{margin:0;color:#e0e0e0}
 </style>
 </head>
 
@@ -31,45 +34,113 @@ button:hover{opacity:.9}
   <div class="card">
     <button onclick="showHome()">Inicio</button>
     <button onclick="showStudy()">Modo Estudio</button>
-    <button onclick="startQuiz()">Comenzar Test</button>
+    <button onclick="startQuiz()">Comenzar Test (20 preguntas)</button>
   </div>
 
   <div id="content" class="card">
     <h2>Bienvenido</h2>
-    <p>Estudia la evolución del Jazz desde 1900 hasta 2026.</p>
+    <p>Estudia la evolución del Jazz desde 1900 hasta 2026 en el <strong>Modo Estudio</strong> y ponte a prueba con el test completo de 20 preguntas.</p>
   </div>
 </div>
 
 <script>
 const studyContent = `
-<h2>Historia del Jazz</h2>
-<h3>1900-1909</h3><p>Ragtime y Scott Joplin.</p>
-<h3>1910-1919</h3><p>Nace el Jazz en Nueva Orleans.</p>
-<h3>1920-1929</h3><p>Louis Armstrong revoluciona la improvisación.</p>
-<h3>1930-1939</h3><p>Era del Swing y las Big Bands.</p>
-<h3>1940-1949</h3><p>Nacimiento del Bebop.</p>
-<h3>1950-1959</h3><p>Edad de Oro con Miles Davis y Coltrane.</p>
-<h3>1960-1969</h3><p>Modal Jazz y Free Jazz.</p>
-<h3>1970-1979</h3><p>Jazz Fusion.</p>
-<h3>1980-1989</h3><p>Regreso a la tradición.</p>
-<h3>1990-1999</h3><p>Jazz global.</p>
-<h3>2000-2009</h3><p>Nuevas fusiones.</p>
-<h3>2010-2019</h3><p>Renacimiento creativo.</p>
-<h3>2020-2026</h3><p>Jazz digital y nuevas tecnologías.</p>
+<h2>Historia del Jazz (1900-2026)</h2>
+<p>Repasa cada década y sus protagonistas antes de hacer el test:</p>
+
+<div class="era">
+  <h3>1900-1909 · Ragtime y raíces</h3>
+  <p>Antes del jazz propiamente dicho triunfa el <strong>Ragtime</strong>, un estilo pianístico sincopado liderado por <strong>Scott Joplin</strong>, junto con el blues rural y las bandas de marcha.</p>
+</div>
+
+<div class="era">
+  <h3>1910-1919 · Nacimiento en Nueva Orleans</h3>
+  <p>El Jazz nace oficialmente en <strong>Nueva Orleans</strong> mezclando ritmos africanos, blues y música europea, con improvisación colectiva de trompeta, clarinete y trombón.</p>
+</div>
+
+<div class="era">
+  <h3>1920-1929 · La revolución de Louis Armstrong</h3>
+  <p>El jazz se traslada a Chicago y Nueva York. <strong>Louis Armstrong</strong> transforma la música convirtiendo el solo improvisado en el centro del jazz.</p>
+</div>
+
+<div class="era">
+  <h3>1930-1939 · Era del Swing y las Big Bands</h3>
+  <p>El jazz se convierte en la música de baile más popular gracias al <strong>Swing</strong> y a las grandes orquestas (<strong>Big Bands</strong>) dirigidas por figuras como Duke Ellington y Count Basie.</p>
+</div>
+
+<div class="era">
+  <h3>1940-1949 · Nacimiento del Bebop</h3>
+  <p>Como reacción al swing comercial nace el <strong>Bebop</strong>: tempos muy rápidos, armonías complejas y grupos pequeños liderados por Charlie Parker y <strong>Dizzy Gillespie</strong>.</p>
+</div>
+
+<div class="era">
+  <h3>1950-1959 · Edad de Oro (Miles Davis y Coltrane)</h3>
+  <p>Época de máxima creatividad con el Cool Jazz, el Hard Bop y obras maestras como <em>Kind of Blue</em> (1959) de <strong>Miles Davis</strong> junto a <strong>John Coltrane</strong>.</p>
+</div>
+
+<div class="era">
+  <h3>1960-1969 · Modal Jazz y Free Jazz</h3>
+  <p>El jazz rompe las reglas armónicas tradicionales con el <strong>Modal Jazz</strong> (improvisación sobre escalas) y el <strong>Free Jazz</strong> (libertad total sin acordes fijos, impulsado por Ornette Coleman y Coltrane).</p>
+</div>
+
+<div class="era">
+  <h3>1970-1979 · Jazz Fusion</h3>
+  <p>Tras la era del Modal y el Free Jazz llega el <strong>Jazz Fusion</strong>, que mezcla la improvisación del jazz con instrumentos eléctricos, rock y funk (Miles Davis, Weather Report, Herbie Hancock).</p>
+</div>
+
+<div class="era">
+  <h3>1980-1989 · Regreso a la tradición</h3>
+  <p>Después de la etapa eléctrica del Jazz Fusion, surge el movimiento neotradicionalista (con músicos como Wynton Marsalis) que supone un <strong>regreso a la tradición</strong> acústica del swing y el hard bop.</p>
+</div>
+
+<div class="era">
+  <h3>1990-1999 · Jazz global</h3>
+  <p>El jazz se expande por todo el mundo y absorbe músicas de Latinoamérica, África, Europa y Asia, consolidando el <strong>Jazz global</strong>.</p>
+</div>
+
+<div class="era">
+  <h3>2000-2009 · Nuevas fusiones</h3>
+  <p>Comienza el siglo XXI con <strong>nuevas fusiones</strong> que cruzan el jazz acústico con el hip-hop, el neo-soul y los ritmos urbanos contemporáneos.</p>
+</div>
+
+<div class="era">
+  <h3>2010-2019 · Renacimiento creativo</h3>
+  <p>Una nueva generación de músicos (Kamasi Washington, Robert Glasper, Esperanza Spalding) impulsa un <strong>renacimiento creativo</strong> que devuelve el jazz a grandes festivales y público joven.</p>
+</div>
+
+<div class="era">
+  <h3>2020-2026 · Jazz digital y nuevas tecnologías</h3>
+  <p>Tras el renacimiento creativo de la década anterior, la etapa actual destaca por el <strong>Jazz digital y nuevas tecnologías</strong>: producción electrónica, colaboración online e inteligencia artificial aplicada al sonido.</p>
+</div>
 `;
 
 const questions = [
-  {q:"¿Qué estilo dominó los años 30?", a:["Bebop","Swing","Fusion","Modal Jazz"], c:1},
-  {q:"¿Quién es considerado el Rey del Jazz temprano?", a:["Charlie Parker","Louis Armstrong","Miles Davis","Pat Metheny"], c:1},
-  {q:"¿Qué estilo nació en los años 40?", a:["Swing","Ragtime","Bebop","Fusion"], c:2},
-  {q:"¿Quién fue una figura del Bebop?", a:["Dizzy Gillespie","Duke Ellington","Count Basie","Diana Krall"], c:0},
-  {q:"¿Qué álbum grabó Miles Davis en 1959?", a:["Blue Train","Heavy Weather","Kind of Blue","Black Radio"], c:2}
+  {q:"1. ¿Qué estilo y figura destacan en la etapa de 1900-1909?", a:["Swing y Big Bands","Ragtime y Scott Joplin","Bebop y Dizzy Gillespie","Jazz Fusion"], c:1},
+  {q:"2. ¿Dónde nace el Jazz en la década de 1910-1919?", a:["Chicago","Nueva York","Nueva Orleans","San Francisco"], c:2},
+  {q:"3. ¿Qué aporta Louis Armstrong en el periodo de 1920-1929?", a:["Revoluciona la improvisación","Crea el Jazz digital","Impulsa el Free Jazz","Introduce el Ragtime"], c:0},
+  {q:"4. ¿Qué caracteriza a la década de 1930-1939?", a:["El nacimiento del Bebop","La era del Swing y las Big Bands","El regreso a la tradición","El Jazz global"], c:1},
+  {q:"5. ¿Qué estilo surge entre 1940 y 1949?", a:["Modal Jazz","Bebop","Ragtime","Nuevas fusiones"], c:1},
+  {q:"6. ¿A qué etapa corresponde la «Edad de Oro con Miles Davis y Coltrane»?", a:["1930-1939","1940-1949","1950-1959","1970-1979"], c:2},
+  {q:"7. ¿Qué dos corrientes se asocian al periodo de 1960-1969?", a:["Swing y Ragtime","Modal Jazz y Free Jazz","Jazz Fusion y Jazz global","Bebop y Swing"], c:1},
+  {q:"8. ¿Cómo se define la etapa de 1970-1979?", a:["Jazz Fusion","Nace el Jazz en Nueva Orleans","Renacimiento creativo","Jazz digital y nuevas tecnologías"], c:0},
+  {q:"9. ¿Qué ocurre en la década de 1980-1989?", a:["Regreso a la tradición","Nacimiento del Bebop","Era del Swing","Nuevas fusiones"], c:0},
+  {q:"10. ¿Qué etiqueta corresponde al periodo de 1990-1999?", a:["Ragtime y Scott Joplin","Jazz global","Free Jazz","Big Bands"], c:1},
+  {q:"11. ¿Qué define a la etapa de 2000-2009?", a:["Nuevas fusiones","Improvisación con Louis Armstrong","Edad de Oro de Coltrane","Inicio en Nueva Orleans"], c:0},
+  {q:"12. ¿Cómo se describe el periodo de 2010-2019?", a:["Jazz Fusion","Renacimiento creativo","Era del Swing","Regreso a la tradición"], c:1},
+  {q:"13. ¿Qué caracteriza a la etapa final de 2020-2026?", a:["Jazz digital y nuevas tecnologías","Big Bands y Swing","Modal Jazz","Ragtime"], c:0},
+  {q:"14. ¿Qué músico aparece vinculado a 1900-1909?", a:["Louis Armstrong","Scott Joplin","Miles Davis","Coltrane"], c:1},
+  {q:"15. ¿En qué década se sitúa la revolución de la improvisación de Louis Armstrong?", a:["1910-1919","1920-1929","1930-1939","1950-1959"], c:1},
+  {q:"16. ¿Qué agrupaciones acompañan al Swing en los años 30?", a:["Las Big Bands","Los tríos de Bebop","Las bandas de Free Jazz","Los grupos de Jazz digital"], c:0},
+  {q:"17. ¿Qué dos figuras se mencionan juntas en la década de 1950-1959?", a:["Scott Joplin y Louis Armstrong","Miles Davis y Coltrane","Miles Davis y Scott Joplin","Coltrane y Louis Armstrong"], c:1},
+  {q:"18. ¿En qué década aparece el Free Jazz?", a:["1940-1949","1950-1959","1960-1969","1980-1989"], c:2},
+  {q:"19. ¿Qué década llega justo después de «Jazz Fusion»?", a:["1960-1969","1980-1989 (Regreso a la tradición)","2000-2009","2020-2026"], c:1},
+  {q:"20. ¿Qué década precede inmediatamente a «Jazz digital y nuevas tecnologías»?", a:["1990-1999","2000-2009","2010-2019 (Renacimiento creativo)","1970-1979"], c:2}
 ];
 
 let current = 0, score = 0, answered = false;
 
 function showHome(){
-  document.getElementById("content").innerHTML = "<h2>Bienvenido</h2><p>Aprende Historia del Jazz y pon a prueba tus conocimientos.</p>";
+  document.getElementById("content").innerHTML = "<h2>Bienvenido</h2><p>Estudia la evolución del Jazz desde 1900 hasta 2026 en el <strong>Modo Estudio</strong> y ponte a prueba con el test completo de 20 preguntas.</p>";
 }
 
 function showStudy(){
@@ -125,10 +196,10 @@ function finishQuiz(){
   <p>Puntuación: ${score} / ${questions.length}</p>
   <p>Resultado: ${percent}%</p>
   <h3>${logro}</h3>
-  <button onclick="startQuiz()">Repetir Test</button>`;
+  <button onclick="startQuiz()">Repetir Test</button>
+  <button onclick="showStudy()">Repasar Modo Estudio</button>`;
 }
 </script>
 
 </body>
 </html>
-
